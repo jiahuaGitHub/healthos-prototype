@@ -1,0 +1,41 @@
+[
+  {
+    "evidence_id": "ev.syn.weight.001",
+    "source_id": "syn.weight.general",
+    "locator": { "section": "synthetic" },
+    "claim_summary": "Synthetic: tracking body weight over time is a generic self-monitoring pattern used to demonstrate evidence binding.",
+    "exact_quote": null,
+    "evidence_grade": null,
+    "applicability": ["synthetic"],
+    "extraction_method": "manual",
+    "verified": false,
+    "synthetic": true,
+    "tags": ["weight", "monitoring", "synthetic"]
+  },
+  {
+    "evidence_id": "ev.syn.weight.002",
+    "source_id": "syn.weight.general",
+    "locator": { "section": "synthetic" },
+    "claim_summary": "Synthetic: BMI is computed as mass (kg) divided by squared height (m). Formula only; no category thresholds are defined here.",
+    "exact_quote": null,
+    "evidence_grade": null,
+    "applicability": ["synthetic"],
+    "extraction_method": "manual",
+    "verified": false,
+    "synthetic": true,
+    "tags": ["bmi", "formula", "synthetic"]
+  },
+  {
+    "evidence_id": "ev.syn.weight.003",
+    "source_id": "syn.weight.general",
+    "locator": { "section": "synthetic" },
+    "claim_summary": "Synthetic: physical activity logging is a generic habit-tracking pattern used to demonstrate intervention templates.",
+    "exact_quote": null,
+    "evidence_grade": null,
+    "applicability": ["synthetic"],
+    "extraction_method": "manual",
+    "verified": false,
+    "synthetic": true,
+    "tags": ["activity", "tracking", "synthetic"]
+  }
+]

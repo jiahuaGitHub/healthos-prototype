@@ -1,0 +1,14 @@
+{
+  "source_id": "syn.weight.general",
+  "title": "Synthetic Weight Management Notes (architecture fixture)",
+  "publisher": "HealthOS synthetic fixtures",
+  "source_type": "other",
+  "version": "0.1.0",
+  "publication_date": null,
+  "jurisdiction": [],
+  "applicability": ["synthetic"],
+  "source_url": null,
+  "checksum": null,
+  "status": "draft",
+  "review": { "technical_verified": false, "medical_reviewed": false }
+}

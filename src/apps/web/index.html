@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>HealthOS Prototype 0.1 (synthetic fixtures only — not medical advice)</title>
+<style>
+  body { font-family: ui-monospace, monospace; margin: 2rem; background: #0f1115; color: #d7dae0; }
+  h1, h2 { color: #9fd3ff; }
+  button, select, input { background: #1a1f2b; color: #d7dae0; border: 1px solid #39445c; padding: 0.4rem 0.8rem; border-radius: 6px; margin: 0.2rem; }
+  button:hover { border-color: #9fd3ff; }
+  pre { background: #161b26; padding: 1rem; border-radius: 8px; overflow: auto; max-height: 60vh; }
+  .block { border: 1px solid #8a2b2b; color: #ff9d9d; padding: 0.6rem; border-radius: 6px; margin: 0.5rem 0; }
+  .pass { border: 1px solid #2b6b3a; color: #9dffb0; padding: 0.6rem; border-radius: 6px; margin: 0.5rem 0; }
+  .warn { border: 1px solid #8a6b2b; color: #ffd79d; padding: 0.6rem; border-radius: 6px; margin: 0.5rem 0; }
+</style>
+</head>
+<body>
+<h1>HealthOS Prototype 0.1 — architecture demo</h1>
+<p><strong>All data below is synthetic fixtures. This is NOT medical advice.</strong></p>
+
+<h2>1. Select synthetic patient</h2>
+<select id="patient"></select>
+<button onclick="loadFacts()">Load facts</button>
+<button onclick="analyze()">Request analysis</button>
+
+<h2>2. Health facts</h2>
+<pre id="facts">—</pre>
+
+<h2>3. Analysis result</h2>
+<pre id="analysis">—</pre>
+
+<h2>4. Intervention</h2>
+<div id="intervention"></div>
+
+<script>
+let selectedRecommendationId = null;
+let selectedPlanId = null;
+
+async function api(path, opts) {
+  const res = await fetch(path, opts);
+  const json = await res.json();
+  if (!res.ok) throw new Error(JSON.stringify(json));
+  return json;
+}
+
+async function init() {
+  const { patients } = await api('/api/patients');
+  const sel = document.getElementById('patient');
+  for (const p of patients) {
+    const opt = document.createElement('option');
+    opt.value = p.id; opt.textContent = `${p.id} — ${p.label}`;
+    sel.appendChild(opt);
+  }
+}
+
+async function loadFacts() {
+  const id = document.getElementById('patient').value;
+  const data = await api(`/api/patients/${id}/facts`);
+  document.getElementById('facts').textContent = JSON.stringify(data.facts, null, 2);
+}
+
+async function analyze() {
+  const id = document.getElementById('patient').value;
+  const out = document.getElementById('analysis');
+  out.textContent = 'analyzing…';
+  const data = await api(`/api/patients/${id}/analyze`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' });
+  out.textContent = JSON.stringify(data, null, 2);
+
+  const iv = document.getElementById('intervention');
+  iv.innerHTML = '';
+  for (const r of data.recommendations) {
+    const div = document.createElement('div');
+    div.className = r.status.startsWith('published') ? 'pass' : r.status === 'blocked' ? 'block' : 'warn';
+    div.innerHTML = `<b>${r.status}</b> — ${r.title}<br><small>id: ${r.id}</small>`;
+    if (r.status.startsWith('published')) {
+      selectedRecommendationId = r.id;
+      const btn = document.createElement('button');
+      btn.textContent = 'Create intervention plan';
+      btn.onclick = () => createPlan(r.id, id);
+      div.appendChild(btn);
+    }
+    iv.appendChild(div);
+  }
+}
+
+async function createPlan(recId, subjectId) {
+  const data = await api(`/api/recommendations/${recId}/plan`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ subjectId }) });
+  selectedPlanId = data.plan.id;
+  const iv = document.getElementById('intervention');
+  const div = document.createElement('div');
+  div.innerHTML = `<b>Plan created:</b> ${data.plan.id}<br>`;
+  const start = document.createElement('button');
+  start.textContent = 'Start plan';
+  start.onclick = async () => {
+    await api(`/api/plans/${selectedPlanId}/start`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ subjectId }) });
+    alert('plan started');
+  };
+  const out = document.createElement('button');
+  out.textContent = 'Record synthetic outcome';
+  out.onclick = async () => {
+    const body = {
+      subjectId,
+      observations: [{ kind: 'Observation', code: { code: 'body_weight', system: 'synthetic' }, value: { kind: 'quantity', value: 81.9, unit: 'kg' }, effectiveAt: new Date().toISOString(), source: { type: 'synthetic' } }],
+      summary: 'synthetic outcome after plan start'
+    };
+    const res = await api(`/api/plans/${selectedPlanId}/outcomes`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+    alert(`outcome recorded, re-evaluation triggered: ${JSON.stringify(res.outcome)}`);
+  };
+  div.appendChild(start); div.appendChild(out);
+  iv.appendChild(div);
+}
+
+init();
+</script>
+</body>
+</html>
