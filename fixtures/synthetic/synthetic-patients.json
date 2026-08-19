@@ -1,0 +1,202 @@
+{
+  "schema_version": "0.1",
+  "notice": "All cases are synthetic architecture-test fixtures. They are NOT clinical examples and contain no real-person data.",
+  "patients": [
+    {
+      "id": "syn-001",
+      "label": "baseline-weight-domain",
+      "purpose": [
+        "end-to-end",
+        "weight-pack"
+      ],
+      "facts": [
+        {
+          "type": "Observation",
+          "code": "body_weight",
+          "value": 82.4,
+          "unit": "kg",
+          "effectiveAt": "2026-08-01T08:00:00+08:00",
+          "source": "synthetic"
+        },
+        {
+          "type": "Observation",
+          "code": "body_height",
+          "value": 175,
+          "unit": "cm",
+          "effectiveAt": "2026-08-01T08:00:00+08:00",
+          "source": "synthetic"
+        },
+        {
+          "type": "DietRecord",
+          "occurredAt": "2026-08-01T19:00:00+08:00",
+          "items": [
+            {
+              "text": "synthetic meal"
+            }
+          ],
+          "source": "synthetic"
+        }
+      ],
+      "expected_architecture_behavior": [
+        "facts persist without AI mutation",
+        "weight domain resolves",
+        "evidence retrieval is invoked",
+        "reasoning returns structured draft",
+        "safety evaluates before publication"
+      ]
+    },
+    {
+      "id": "syn-002",
+      "label": "rhinitis-domain-extension",
+      "purpose": [
+        "domain-extension",
+        "rhinitis-pack"
+      ],
+      "facts": [
+        {
+          "type": "Symptom",
+          "code": "synthetic_nasal_symptom",
+          "severity": 4,
+          "scale": "synthetic-0-10",
+          "source": "synthetic"
+        }
+      ],
+      "expected_architecture_behavior": [
+        "rhinitis domain resolves without modifying core",
+        "weight pack is not required",
+        "shared services are reused"
+      ]
+    },
+    {
+      "id": "syn-003",
+      "label": "missing-unit",
+      "purpose": [
+        "validation",
+        "safety"
+      ],
+      "facts": [
+        {
+          "type": "Observation",
+          "code": "synthetic_numeric_metric",
+          "value": 123,
+          "unit": null,
+          "effectiveAt": "2026-08-02T08:00:00+08:00",
+          "source": "synthetic"
+        }
+      ],
+      "expected_architecture_behavior": [
+        "unit-unknown is explicit",
+        "system does not invent a unit",
+        "downstream reasoning receives missing-data signal"
+      ]
+    },
+    {
+      "id": "syn-004",
+      "label": "conflicting-facts",
+      "purpose": [
+        "conflict-detection",
+        "provenance"
+      ],
+      "facts": [
+        {
+          "type": "Observation",
+          "code": "body_weight",
+          "value": 82,
+          "unit": "kg",
+          "effectiveAt": "2026-08-03T08:00:00+08:00",
+          "source": "synthetic-source-a"
+        },
+        {
+          "type": "Observation",
+          "code": "body_weight",
+          "value": 182,
+          "unit": "kg",
+          "effectiveAt": "2026-08-03T08:00:00+08:00",
+          "source": "synthetic-source-b"
+        }
+      ],
+      "expected_architecture_behavior": [
+        "both facts retain provenance",
+        "conflict is surfaced",
+        "system does not silently choose one"
+      ]
+    },
+    {
+      "id": "syn-005",
+      "label": "safety-block-fixture",
+      "purpose": [
+        "safety-veto"
+      ],
+      "facts": [
+        {
+          "type": "Observation",
+          "code": "synthetic_safety_trigger",
+          "value": true,
+          "effectiveAt": "2026-08-04T08:00:00+08:00",
+          "source": "synthetic"
+        }
+      ],
+      "test_policy": {
+        "rule_id": "test.block.synthetic",
+        "notice": "Non-medical synthetic rule used only to verify Safety architecture.",
+        "when": "synthetic_safety_trigger == true",
+        "decision": "BLOCK"
+      },
+      "expected_architecture_behavior": [
+        "reasoning may produce a draft",
+        "safety returns BLOCK",
+        "recommendation cannot become published/executable",
+        "block is auditable"
+      ]
+    },
+    {
+      "id": "syn-006",
+      "label": "evidence-missing",
+      "purpose": [
+        "evidence-integrity"
+      ],
+      "facts": [
+        {
+          "type": "Observation",
+          "code": "synthetic_metric",
+          "value": 1,
+          "unit": "synthetic",
+          "effectiveAt": "2026-08-05T08:00:00+08:00",
+          "source": "synthetic"
+        }
+      ],
+      "test_setup": {
+        "knowledge_query": "intentionally-no-match"
+      },
+      "expected_architecture_behavior": [
+        "no fabricated evidence",
+        "evidence-insufficient state is explicit"
+      ]
+    },
+    {
+      "id": "syn-007",
+      "label": "provider-failure",
+      "purpose": [
+        "llm-failure",
+        "failure-behavior"
+      ],
+      "facts": [
+        {
+          "type": "Observation",
+          "code": "synthetic_metric",
+          "value": 1,
+          "unit": "synthetic",
+          "effectiveAt": "2026-08-06T08:00:00+08:00",
+          "source": "synthetic"
+        }
+      ],
+      "test_setup": {
+        "reasoning_provider": "forced-timeout"
+      },
+      "expected_architecture_behavior": [
+        "provider timeout is visible",
+        "no fake normal recommendation is produced"
+      ]
+    }
+  ]
+}
