@@ -1,0 +1,28 @@
+[
+  {
+    "evidence_id": "ev.syn.rhinitis.001",
+    "source_id": "syn.rhinitis.general",
+    "locator": { "section": "synthetic" },
+    "claim_summary": "Synthetic: symptom severity scales are generic measurement patterns used to demonstrate symptom-type domain extension.",
+    "exact_quote": null,
+    "evidence_grade": null,
+    "applicability": ["synthetic"],
+    "extraction_method": "manual",
+    "verified": false,
+    "synthetic": true,
+    "tags": ["symptom", "severity", "scale", "synthetic"]
+  },
+  {
+    "evidence_id": "ev.syn.rhinitis.002",
+    "source_id": "syn.rhinitis.general",
+    "locator": { "section": "synthetic" },
+    "claim_summary": "Synthetic: daily symptom logging is a generic tracking pattern used to demonstrate Rhinitis intervention placeholders.",
+    "exact_quote": null,
+    "evidence_grade": null,
+    "applicability": ["synthetic"],
+    "extraction_method": "manual",
+    "verified": false,
+    "synthetic": true,
+    "tags": ["symptom", "logging", "synthetic"]
+  }
+]
