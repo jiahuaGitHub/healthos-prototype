@@ -1,0 +1,14 @@
+# Render Blueprint — HealthOS Prototype 0.1
+# Zero-dependency Node (>=20) app; dist/ is committed so no build step is needed.
+# Deploy: push to GitHub, then https://render.com → New → Blueprint (or Web Service)
+services:
+  - type: web
+    name: healthos-prototype
+    runtime: node
+    plan: free
+    buildCommand: ""
+    startCommand: node dist/src/apps/api/server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "20"

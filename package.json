@@ -18,7 +18,8 @@
     "import-scan": "node scripts/run.mjs import-scan",
     "snapshot-core": "node scripts/run.mjs snapshot-core",
     "seed": "node scripts/run.mjs seed",
-    "dev": "node scripts/run.mjs dev"
+    "dev": "node scripts/run.mjs dev",
+    "start": "node dist/src/apps/api/server.js"
   },
   "dependencies": {},
   "devDependencies": {}

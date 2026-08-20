@@ -1,0 +1,16 @@
+[
+  {
+    "rule_id": "test.weight.pack.block",
+    "version": "0.1.0",
+    "status": "draft",
+    "synthetic": true,
+    "notice": "Non-medical synthetic rule contributed by the WeightManagementPack to prove that domain-contributed SafetyRules execute inside the global SafetyService (09 §4.5). Never clinical guidance.",
+    "scope": { "domains": ["healthos.domain.weight-management"] },
+    "trigger": { "type": "structured-condition", "anyObservation": { "code": "synthetic_pack_rule_trigger", "value": true } },
+    "decision": "BLOCK",
+    "message_template": "Synthetic pack rule block (architecture test only).",
+    "category": "test",
+    "source_requirement": { "required": false, "evidence_refs": [] },
+    "review": { "medical_review_required": true, "review_status": "synthetic-test-only" }
+  }
+]

@@ -1,0 +1,20 @@
+# Weight Management Domain Pack manifest
+id: healthos.domain.weight-management
+version: 0.1.0
+status: experimental
+display_name: Weight Management
+requires:
+  health_data: ">=0.1"
+  medical_knowledge: ">=0.1"
+  reasoning: ">=0.1"
+  safety: ">=0.1"
+  intervention: ">=0.1"
+contributes:
+  terminology: true
+  metrics: true
+  knowledge_queries: true
+  rules: true
+  assessments: true
+  intervention_templates: true
+  workflows: true
+  ui_metadata: none

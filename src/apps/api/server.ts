@@ -7,7 +7,8 @@ import { createBootstrap } from "../bootstrap.js";
 import { HealthOSError } from "../../domain/errors.js";
 import { loadSyntheticPatients, repoRootOf } from "../../providers/fixtures/synthetic-fixtures.js";
 
-const PORT = Number(process.env.HEALTHOS_PORT ?? 4173);
+// Render/Railway-style hosts inject PORT; local dev defaults to 4173 (HEALTHOS_PORT wins first).
+const PORT = Number(process.env.HEALTHOS_PORT ?? process.env.PORT ?? 4173);
 const repoRoot = repoRootOf(import.meta.url);
 
 const runtime = await createBootstrap({ dataDir: process.env.HEALTHOS_DATA_DIR });
